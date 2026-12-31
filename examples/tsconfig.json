@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "jsx": "react-jsx",
+    "allowJs": true,
+    "checkJs": false,
+    "noEmit": true,
+    "types": ["./apanel"]
+  },
+  "include": ["*.tsx", "*.jsx", "apanel.d.ts"]
+}

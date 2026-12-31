@@ -1,0 +1,117 @@
+.TH APANEL 1 "2026-12-31" "apanel 0.1.0" "User Commands"
+.SH NAME
+apanel \- one-shot Wayland layer-shell renderer and JSX/TSX launcher
+.SH SYNOPSIS
+.B apanel open
+.I target
+.RI [ OPTIONS ]
+.br
+.B apanel toggle
+.I target
+.RI [ OPTIONS ]
+.br
+.B apanel pick
+.RI [ OPTIONS ]
+.br
+.B apanel run
+.RI [ OPTIONS ]
+.I script
+.RI [ ARGS... ]
+.br
+.B apanel build
+.I file.tsx
+.RI [ more... ]
+.RB [ \-o
+.IR out ]
+.br
+.B apanel render
+.I target out.png
+.RI [ OPTIONS ]
+.br
+.B apanel check
+.I file.tsx
+.br
+.B apanel init
+.RI [ dir ]
+.br
+.B apanel types
+.br
+.B apanel list-sources
+.SH DESCRIPTION
+.B apanel
+is a one-shot Wayland renderer built on
+.BR wlr-layer-shell ,
+a built-in software renderer, and TSX/JSX running on an embedded QuickJS engine.
+It opens a window, feeds live
+.B /proc
+and async shell command hooks into your component, handles keyboard and mouse
+input, optionally prints a result to stdout, and exits (consuming 0 MB while closed).
+.SH OPTIONS
+Common window flags include
+.BR \-\-kind ,
+.BR \-\-layer ,
+.BR \-\-edge ,
+.BR \-\-anchor ,
+.BR \-\-width ,
+.BR \-\-height ,
+.BR \-\-margin ,
+.BR \-\-focus ,
+.BR \-\-dim ,
+.BR \-\-blur
+(compositor background blur via ext\-background\-effect\-v1),
+.BR \-\-no\-click\-outside ,
+.BR \-\-slide ,
+and
+.BR \-\-bench
+(print first-frame latency and VmRSS to stderr). Run
+.B apanel \-\-help
+for the full list.
+.SH CURSOR
+Elements accept the CSS
+.B cursor
+style property. Buttons and sliders default to a pointer, inputs to a text
+cursor. Requires compositor support for cursor\-shape\-v1.
+.SH EXIT STATUS
+.TP
+.B 0
+Action printed a result, command succeeded, or script closed normally.
+.TP
+.B 1
+Dismissed via Escape, click-outside scrim, or closed by
+.BR toggle .
+.TP
+.B 2
+CLI, TSX parse/eval, or Wayland error.
+.SH ENVIRONMENT
+.TP
+.B APANEL_FONT
+Path to a TrueType/OpenType font file overriding the built-in default font paths.
+.TP
+.B XDG_CONFIG_HOME
+Base directory for layouts (default
+.IR ~/.config ).
+.TP
+.B XDG_RUNTIME_DIR
+Directory for instance lock files under
+.IR apanel/ .
+.SH FILES
+.TP
+.I ~/.config/apanel/<name>.tsx
+Default layout search path for bare window names.
+.TP
+.I ~/.config/apanel/icons/
+PNG icon directory used by the Bento example suite.
+.TP
+.I ~/.cache/wal/colors.json
+Optional pywal color palette loaded when
+.B theme({ pywal: true })
+is called.
+.TP
+.I ~/.local/state/apill/notifications.json
+Default notification history file read by
+.IR examples/notifications.tsx .
+.SH SEE ALSO
+.BR docs/guide.md ,
+.BR docs/reference.md ,
+.BR docs/cookbook.md ,
+.BR docs/maintaining.md
