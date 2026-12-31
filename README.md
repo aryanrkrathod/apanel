@@ -1,6 +1,6 @@
 # apanel
 
-**Small Wayland popups, panels and launchers, written in JSX/TSX.**
+**Small Wayland Window Panel written in JSX/TSX.**
 
 You write a component, `apanel` opens it as a layer-shell window, handles mouse
 and keyboard, and exits. No daemon, no Node, no browser, no GTK: nothing runs
