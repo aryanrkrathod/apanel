@@ -6,12 +6,42 @@ You write a component, `apanel` opens it as a layer-shell window, handles mouse
 and keyboard, and exits. No daemon, no Node, no browser, no GTK: nothing runs
 while it is closed. JavaScript runs on an embedded QuickJS engine.
 
-Project status: **feature complete, maintenance only.**
+Project status: **feature complete, maintenance only.** Bug reports and small
+fixes are welcome.
+
+| Control Centre | App Launcher | Spotlight (keyboard-first) |
+| :---: | :---: | :---: |
+| ![Control Centre](docs/images/control_centre.png) | ![App Launcher](docs/images/launcher.png) | ![Spotlight](docs/images/spotlight.png) |
+
+## Why apanel?
+
+- **Zero idle cost:** one-shot process — opens on demand, exits when closed, 0 MB resident while hidden.
+- **Familiar syntax without React overhead:** JSX/TSX with lightweight signals (`signal`, `derived`, `system`, `command`) instead of hooks or a virtual DOM.
+- **Tiny self-contained stack:** Rust + embedded QuickJS + pure-Rust software rendering (`tiny-skia`, `ab_glyph`, `png`). No Node, Electron, GTK, Cairo, or Fontconfig.
+- **Single-binary shipping:** `apanel build` compiles your layouts (and sibling `open("...")` targets) to QuickJS bytecode inside one executable.
 
 ## Install
 
-You need Rust, a C compiler, `pkg-config` and the `libxkbcommon` headers, plus a
-Wayland compositor with `wlr-layer-shell` (Hyprland, Sway, niri, ...).
+Runtime requires a Wayland compositor with `wlr-layer-shell` (Hyprland, Sway,
+niri, ...). Optional: `librsvg` (`rsvg-convert`) if you run
+`examples/make-icons.sh` to rasterize SVG app icons to PNG.
+
+Build dependencies:
+
+```sh
+# Fedora
+sudo dnf install gcc pkgconf-pkg-config libxkbcommon-devel
+
+# Arch
+sudo pacman -S base-devel libxkbcommon
+
+# Debian / Ubuntu
+sudo apt install build-essential pkg-config libxkbcommon-dev
+```
+
+You also need Rust (`cargo`, via [rustup.rs](https://rustup.rs) or your distro).
+
+Then build and install:
 
 ```sh
 ./install.sh --with-examples    # installs to /usr/local (asks for sudo if needed)
@@ -122,8 +152,14 @@ system calls. The code map is in [Maintaining](docs/maintaining.md).
 
 ## Documentation
 
-- **[Write your first window](docs/guide.md): start here**
-- [Reference](docs/reference.md): commands, elements, styles, functions
-- [Cookbook](docs/cookbook.md): keybinds and common patterns
-- [Maintaining](docs/maintaining.md): code map and how to make changes
-- `man apanel`
+Organized following [Diátaxis](https://diataxis.fr/):
+
+- **Tutorial:** [Write your first window](docs/guide.md) — start here
+- **How-to:** [Cookbook](docs/cookbook.md) — keybinds, sliders, icons, and common patterns
+- **Reference:** [Reference](docs/reference.md) — commands, elements, styles, functions (`man apanel` for CLI overview)
+- **Explanation / internals:** [Maintaining](docs/maintaining.md) — architecture, code map, and how to make changes
+
+## License
+
+`apanel` is released under the [MIT License](LICENSE). The vendored QuickJS
+engine is under its own license in [third_party/quickjs/LICENSE](third_party/quickjs/LICENSE).

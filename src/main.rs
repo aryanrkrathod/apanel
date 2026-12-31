@@ -369,7 +369,7 @@ fn cmd_list_sources() -> ExitCode {
     println!(
         "\
 Built-in zero-spawn sources (call `system(\"name\")` in JSX):
-  time             HH:MM local clock (5s tick)
+  time             HH:MM local clock (3s tick)
   time_sec         HH:MM:SS local clock (1s tick)
   date             YYYY-MM-DD local date
   date_long        Weekday, DD Month YYYY
@@ -394,7 +394,8 @@ Built-in zero-spawn sources (call `system(\"name\")` in JSX):
   battery_eta      Estimated time remaining (e.g. 2h 27m)
   temp             Thermal zone temperature in °C (/sys/class/thermal, 3s tick)
   top_mem          Top 3 RAM consumers array [{{name, pct}}] (/proc, 3s tick)
-  top_mem_str      Top 3 RAM consumers formatted summary"
+  top_mem_str      Top 3 RAM consumers formatted summary
+  drun             Installed desktop applications (XDG lazy scan, no tick)"
     );
     ExitCode::SUCCESS
 }
